@@ -26,6 +26,17 @@ def main() -> int:
     # Gate: 1 to 180 characters, UTF-8, not only whitespace.
     assert 1 <= len(SENTENCE) <= 180, f"sentence is {len(SENTENCE)} chars"
     assert SENTENCE.strip(), "sentence is blank"
+    # Exactly one sentence: a single terminal period, no other
+    # sentence-ending punctuation, no line breaks.
+    assert SENTENCE.count(".") == 1 and SENTENCE.endswith("."), (
+        "sentence must end with exactly one period"
+    )
+    assert "!" not in SENTENCE and "?" not in SENTENCE, (
+        "sentence must not contain ! or ?"
+    )
+    assert "\n" not in SENTENCE and "\r" not in SENTENCE, (
+        "sentence must be a single line"
+    )
     with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(SENTENCE)
     return 0
